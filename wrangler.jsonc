@@ -1,0 +1,12 @@
+{
+  "name": "abou-ammar",
+  "compatibility_date": "2026-12-01",
+  "main": "src/worker.js",
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "abu-ammar-store",
+    "database_id": "6a5c3282-09e3-4447-acce-5aa794d70ed6",
+    "migrations_dir": "migrations"
+  }]
+}
