@@ -92,7 +92,7 @@
   }
 
   function getPurchaseControls(product) {
-    if (!hasPrice(product)) return `<p class="price-pending-notice">لم يحدد المتجر السعر بعد. أضف السعر من لوحة الإدارة قبل الطلب.</p>`;
+    if (!hasPrice(product)) return `<p class="price-pending-notice">لم يحدد المتجر السعر بعد. أضف السعر في كتالوج المتجر قبل الطلب.</p>`;
     if (product.saleType === "weight") {
       const { minimum, step } = purchase.weightRules(product);
       const firstPreset = Math.max(minimum, Math.ceil(250 / step) * step);
@@ -189,7 +189,7 @@
         <p class="footer-message">منتجات السوبر ماركت ومنتجات ألبان أبو عمار.</p>
         <div class="footer-contact-links"><a data-footer-facebook target="_blank" rel="noopener noreferrer" hidden>Facebook</a><a data-footer-phone hidden></a><a data-footer-whatsapp target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a></div>
         <a class="footer-top-link" href="#top">للأعلى <span aria-hidden="true">↑</span></a>
-      </div><div class="container footer-bottom"><span>© <span id="current-year"></span> أبو عمار Products</span><span>المنتجات والأسعار المعلّمة تجريبيّة</span></div></footer><div class="toast-message" role="status" aria-live="polite" hidden></div>`;
+      </div><div class="container footer-bottom"><span>© <span id="current-year"></span> أبو عمار Products</span><span>الأسعار والتوفر حسب بيانات المتجر</span></div></footer><div class="toast-message" role="status" aria-live="polite" hidden></div>`;
   }
 
   function updateContactLinks(settings) {
@@ -313,7 +313,7 @@
     }
     const [categories, products] = await Promise.all([store.getCategories(), store.getProducts()]);
     const grid = document.querySelector("#home-category-grid");
-    if (grid) grid.innerHTML = categories.length ? categories.map(categoryCard).join("") : `<div class="empty-state"><h3>لا توجد أقسام ظاهرة حاليًا</h3><p>يمكن لصاحب المتجر تفعيل الأقسام من لوحة الإدارة.</p></div>`;
+    if (grid) grid.innerHTML = categories.length ? categories.map(categoryCard).join("") : `<div class="empty-state"><h3>لا توجد أقسام ظاهرة حاليًا</h3><p>يمكن لصاحب المتجر تفعيل الأقسام في كتالوج المتجر.</p></div>`;
     const categoryMap = new Map(categories.map((category) => [category.id, category]));
     const available = filterPublicProducts(products, categories).slice(0, 4);
     const productsRoot = document.querySelector("#featured-product-grid");
@@ -344,7 +344,7 @@
     }
     document.title = `${category.name} | أبو عمار Products`;
     const categoryProducts = filterPublicProducts(products, categories).filter((product) => product.categoryId === category.id);
-    root.innerHTML = `<section class="container page-section category-page"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><span>${escapeHtml(category.name)}</span></nav><div class="category-page-heading"><div><p class="eyebrow">تصفح القسم</p><h1>${escapeHtml(category.name)}</h1><p>المنتجات المتاحة في هذا القسم.</p></div><span class="category-hero-art">${categoryArtwork(category)}</span></div>${category.tags?.length ? `<div class="category-tags" aria-label="تصنيفات القسم">${category.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}<div class="section-heading category-products-heading"><div><p class="eyebrow">كتالوج القسم</p><h2>المنتجات <em>المتاحة</em></h2></div></div><div class="product-grid">${categoryProducts.length ? categoryProducts.map((product) => getProductCard(product, category)).join("") : `<div class="empty-state"><h3>لا توجد منتجات متاحة في هذا القسم بعد</h3><p>لن نعرض أسعارًا أو منتجات قبل إضافتها من لوحة الإدارة.</p></div>`}</div></section>`;
+    root.innerHTML = `<section class="container page-section category-page"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><span>${escapeHtml(category.name)}</span></nav><div class="category-page-heading"><div><p class="eyebrow">تصفح القسم</p><h1>${escapeHtml(category.name)}</h1><p>المنتجات المتاحة في هذا القسم.</p></div><span class="category-hero-art">${categoryArtwork(category)}</span></div>${category.tags?.length ? `<div class="category-tags" aria-label="تصنيفات القسم">${category.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}<div class="section-heading category-products-heading"><div><p class="eyebrow">كتالوج القسم</p><h2>المنتجات <em>المتاحة</em></h2></div></div><div class="product-grid">${categoryProducts.length ? categoryProducts.map((product) => getProductCard(product, category)).join("") : `<div class="empty-state"><h3>لا توجد منتجات متاحة في هذا القسم بعد</h3><p>لن نعرض أسعارًا أو منتجات قبل إضافتها في كتالوج المتجر.</p></div>`}</div></section>`;
   }
 
   async function renderProduct() {
